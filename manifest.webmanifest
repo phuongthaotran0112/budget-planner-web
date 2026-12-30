@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Quỹ Gia Đình",
+  "short_name": "Quỹ Gia Đình",
+  "description": "Ứng dụng local quản lý kế hoạch, chi tiêu và mục tiêu gia đình.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f7fb",
+  "theme_color": "#6d28d9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

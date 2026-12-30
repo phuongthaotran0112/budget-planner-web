@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6d28d9">
+  <meta name="description" content="Ứng dụng local quản lý quỹ gia đình trên thiết bị.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Quỹ Gia Đình">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Quỹ Gia Đình</title>
+</head>
+<body>
+  <div class="phone-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">QUỸ GIA ĐÌNH</p>
+        <h1 id="page-title">Tổng quan</h1>
+      </div>
+      <button id="install-button" class="icon-button" type="button" hidden aria-label="Cài ứng dụng">
+        <span aria-hidden="true">↓</span>
+      </button>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <nav class="tab-bar" aria-label="Điều hướng chính">
+      <button class="tab active" type="button" data-screen="overview" aria-current="page">
+        <span aria-hidden="true">⌂</span><small>Tổng quan</small>
+      </button>
+      <button class="tab" type="button" data-screen="plan">
+        <span aria-hidden="true">▦</span><small>Kế hoạch</small>
+      </button>
+      <button class="tab" type="button" data-screen="expenses">
+        <span aria-hidden="true">≡</span><small>Khoản chi</small>
+      </button>
+      <button class="tab" type="button" data-screen="goals">
+        <span aria-hidden="true">⚑</span><small>Mục tiêu</small>
+      </button>
+      <button class="tab" type="button" data-screen="settings">
+        <span aria-hidden="true">⚙</span><small>Cài đặt</small>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="expense-dialog">
+      <form id="expense-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">GHI NHẬN</p>
+            <h2>Thêm khoản chi</h2>
+          </div>
+          <button id="close-expense" class="icon-button" type="button" aria-label="Đóng">×</button>
+        </div>
+        <label>
+          Nội dung
+          <input id="expense-description" name="description" required autocomplete="off" placeholder="Ví dụ: Đi chợ cuối tuần">
+        </label>
+        <label>
+          Số tiền (₫)
+          <input id="expense-amount" name="amount" required inputmode="numeric" pattern="[0-9]*" placeholder="0">
+        </label>
+        <label>
+          Nhóm
+          <select id="expense-group" name="group"></select>
+        </label>
+        <label>
+          Nguồn tiền
+          <select id="expense-source" name="source" required></select>
+        </label>
+        <label>
+          Ngày chi
+          <input id="expense-date" name="date" type="date" required>
+        </label>
+        <p id="expense-warning" class="inline-warning" hidden></p>
+        <p id="expense-error" class="form-error" role="alert"></p>
+        <div class="button-row">
+          <button id="cancel-expense" class="button secondary" type="button">Hủy</button>
+          <button class="button primary" type="submit" value="default">Lưu khoản chi</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="contribution-dialog">
+      <form id="contribution-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">GHI NHẬN</p>
+            <h2>Thêm đóng góp</h2>
+          </div>
+          <button id="close-contribution" class="icon-button" type="button" aria-label="Đóng">×</button>
+        </div>
+        <label>
+          Thành viên
+          <select name="member" required></select>
+        </label>
+        <label>
+          Số tiền (₫)
+          <input id="contribution-amount" name="amount" required inputmode="numeric" pattern="[0-9]*" placeholder="0">
+        </label>
+        <label>
+          Nguồn nhận
+          <select name="source" required></select>
+        </label>
+        <label>
+          Ngày góp
+          <input name="date" type="date" required>
+        </label>
+        <p id="contribution-error" class="form-error" role="alert"></p>
+        <div class="button-row">
+          <button id="cancel-contribution" class="button secondary" type="button">Hủy</button>
+          <button class="button primary" type="submit" value="default">Lưu đóng góp</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="goal-dialog">
+      <form id="goal-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">MỤC TIÊU</p>
+            <h2>Thêm mục tiêu</h2>
+          </div>
+          <button id="close-goal" class="icon-button" type="button" aria-label="Đóng">×</button>
+        </div>
+        <label>
+          Tên mục tiêu
+          <input id="goal-name" name="name" required maxlength="80" placeholder="Ví dụ: Quỹ khẩn cấp">
+        </label>
+        <label>
+          Số tiền mục tiêu (₫)
+          <input name="target" required inputmode="numeric" pattern="[0-9]*" placeholder="0">
+        </label>
+        <label>
+          Đã tích lũy (₫)
+          <input name="saved" inputmode="numeric" pattern="[0-9]*" value="0">
+        </label>
+        <label>
+          Dự kiến mỗi tháng (₫)
+          <input name="monthlyIntent" inputmode="numeric" pattern="[0-9]*" value="0">
+        </label>
+        <label>
+          Tháng hoàn thành dự kiến
+          <input id="goal-due" name="dueMonth" type="month" required>
+        </label>
+        <p id="goal-error" class="form-error" role="alert"></p>
+        <div class="button-row">
+          <button id="cancel-goal" class="button secondary" type="button">Hủy</button>
+          <button class="button primary" type="submit" value="default">Lưu mục tiêu</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+
+  <script src="./finance.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
